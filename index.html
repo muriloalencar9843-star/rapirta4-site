@@ -1,0 +1,1395 @@
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rapirta4 - empresa focada em empreendedorismo, educacao pratica, multiplas fontes de renda e crescimento digital.">
+  <title>Rapirta4 | Inicio</title>
+  <meta name="description" content="Rapirta4 - empresa de empreendedorismo, multiplas fontes de renda e crescimento digital.">
+  <title>Rapirta4 | Empreendedorismo e Renda</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+  <style>
+    :root {
+      --surface: rgba(255, 255, 255, 0.76);
+      --text: #1d2731;
+      --muted: #5e6872;
+      --accent: #dd6a2c;
+      --accent-dark: #b74b13;
+      --teal: #1e655f;
+      --gold: #f1bc63;
+      --line: rgba(29, 39, 49, 0.1);
+      --shadow: 0 24px 60px rgba(24, 31, 38, 0.14);
+      --radius-xl: 36px;
+      --radius-lg: 26px;
+      --radius-md: 18px;
+      --radius-sm: 14px;
+      --max-width: 1180px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(221, 106, 44, 0.16), transparent 32%),
+        radial-gradient(circle at top right, rgba(30, 101, 95, 0.12), transparent 28%),
+        linear-gradient(180deg, #f7f1e8 0%, #f3ebdf 48%, #f7f3ec 100%);
+      font-family: "Manrope", sans-serif;
+      line-height: 1.6;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      border-radius: 999px;
+      filter: blur(24px);
+      pointer-events: none;
+    }
+
+    body::before {
+      width: 260px;
+      height: 260px;
+      top: 10rem;
+      right: -6rem;
+      background: rgba(241, 188, 99, 0.24);
+    }
+
+    body::after {
+      width: 320px;
+      height: 320px;
+      bottom: 5rem;
+      left: -8rem;
+      background: rgba(30, 101, 95, 0.14);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -3rem;
+      padding: 0.75rem 1rem;
+      background: var(--text);
+      color: #fff;
+      border-radius: 999px;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(245, 239, 228, 0.84);
+      border-bottom: 1px solid rgba(29, 39, 49, 0.06);
+    }
+
+    .header-inner,
+    .page-shell,
+    .footer-inner {
+      width: min(var(--max-width), calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #fff;
+      font-family: "Fraunces", serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(183, 75, 19, 0.25);
+    }
+
+    .brand-copy strong,
+    .brand-copy small {
+      display: block;
+    }
+
+    .brand-copy small {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .site-nav a {
+      padding: 0.65rem 0.95rem;
+      border-radius: 999px;
+      color: var(--muted);
+      font-weight: 800;
+      transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+    }
+
+    .site-nav a:hover {
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .nav-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .page-shell {
+      padding: 2rem 0 5rem;
+    }
+
+    .section {
+      margin-top: 2.5rem;
+      scroll-margin-top: 6rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      gap: 1.25rem;
+      align-items: stretch;
+      padding-top: 1.2rem;
+    }
+
+    .hero-copy,
+    .card,
+    .contact-panel,
+    .contact-form,
+    .quote-block,
+    .person-card,
+    .matrix-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius-xl);
+    }
+
+    .hero-copy {
+      padding: clamp(1.7rem, 2vw, 2.3rem);
+      background:
+        linear-gradient(145deg, rgba(255, 250, 242, 0.94), rgba(255, 255, 255, 0.76)),
+        rgba(255, 255, 255, 0.82);
+    }
+
+    .eyebrow,
+    .card-kicker,
+    .tag,
+    .pill,
+    .role {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow,
+    .card-kicker,
+    .role {
+      color: var(--teal);
+    }
+
+    .eyebrow {
+      padding: 0.45rem 0.82rem;
+      background: rgba(30, 101, 95, 0.12);
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.08;
+    }
+
+    .hero h1,
+    .section-header h2,
+    .quote-block h2,
+    .cta-banner h2,
+    .glass-card h2,
+    .section-title-small {
+      font-family: "Fraunces", serif;
+    }
+
+    .hero h1 {
+      margin: 0.9rem 0 1rem;
+      font-size: clamp(2.9rem, 5vw, 5rem);
+    }
+
+    .lead,
+    .muted,
+    .footer-column p,
+    .contact-card p,
+    .faq-item p,
+    .footer-links a,
+    .contact-links a,
+    .metric-card span {
+      color: var(--muted);
+    }
+
+    .lead {
+      margin: 0;
+      max-width: 58ch;
+      font-size: 1.08rem;
+    }
+
+    .hero-actions,
+    .form-actions,
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .hero-actions {
+      margin-top: 1.8rem;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0.95rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      background: var(--text);
+      color: #fff;
+      box-shadow: 0 16px 28px rgba(29, 39, 49, 0.24);
+    }
+
+    .button-secondary {
+      background: rgba(255, 255, 255, 0.56);
+      border-color: var(--line);
+      color: var(--text);
+    }
+
+    .button-light {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .metrics,
+    .highlight-band,
+    .grid-3,
+    .team-grid,
+    .matrix,
+    .footer-grid,
+    .info-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .metrics {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin-top: 2rem;
+    }
+
+    .metric-card,
+    .matrix-card {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(29, 39, 49, 0.08);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .metric-card strong {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-family: "Fraunces", serif;
+      font-size: 1.9rem;
+    }
+
+    .hero-panel {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .glass-card {
+      padding: 1.7rem;
+      border-radius: var(--radius-xl);
+      background:
+        linear-gradient(155deg, rgba(255, 255, 255, 0.92), rgba(255, 247, 233, 0.72)),
+        rgba(255, 255, 255, 0.74);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: var(--shadow);
+    }
+
+    .glass-card h2 {
+      margin: 0.55rem 0 1rem;
+      font-size: clamp(2rem, 3vw, 2.6rem);
+    }
+
+    .feature-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .feature-list li {
+      padding: 0.95rem 1rem;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(29, 39, 49, 0.08);
+    }
+
+    .highlight-band {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .highlight-chip {
+      padding: 1rem 1.1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(29, 39, 49, 0.08);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .highlight-chip span {
+      display: block;
+      margin-bottom: 0.35rem;
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .highlight-chip strong {
+      font-family: "Fraunces", serif;
+      font-size: 1.05rem;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      margin-bottom: 1.15rem;
+    }
+
+    .section-header h2 {
+      margin: 0.5rem 0 0;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+    }
+
+    .section-header p,
+    .muted,
+    .contact-card p,
+    .faq-item p,
+    .footer-column p,
+    .footer-links a,
+    .contact-links a,
+    .lead {
+      color: var(--muted);
+    }
+
+    .grid-3,
+    .info-grid,
+    .team-grid,
+    .matrix,
+    .footer-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .grid-3,
+    .info-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .card,
+    .person-card,
+    .contact-panel,
+    .contact-form,
+    .matrix-card {
+      padding: 1.45rem;
+    }
+
+    .tag {
+      padding: 0.42rem 0.75rem;
+      background: rgba(221, 106, 44, 0.12);
+      color: var(--accent-dark);
+    }
+
+    .split-section,
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .note-panel {
+      position: relative;
+      overflow: hidden;
+      padding: 1.7rem;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(145deg, #16353d 0%, #1f635f 52%, #dd6a2c 160%);
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+
+    .note-panel::after,
+    .cta-banner::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      right: -70px;
+      top: -70px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .note-panel p,
+    .cta-banner p {
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .note-panel .card-kicker,
+    .cta-banner .card-kicker {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .note-panel h2,
+    .quote-block h2,
+    .cta-banner h2,
+    .section-title-small {
+      margin: 0.55rem 0 0.8rem;
+      font-size: clamp(1.85rem, 3vw, 2.45rem);
+    }
+
+    .pill-row {
+      margin-top: 1.2rem;
+    }
+
+    .pill {
+      padding: 0.42rem 0.72rem;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.95rem;
+      align-items: start;
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(29, 39, 49, 0.08);
+    }
+
+    .timeline-item:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .timeline-step {
+      width: 2.25rem;
+      height: 2.25rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(221, 106, 44, 0.14);
+      color: var(--accent-dark);
+      font-weight: 800;
+      font-size: 0.82rem;
+    }
+
+    .team-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .role {
+      margin-bottom: 0.65rem;
+    }
+
+    .quote-block {
+      padding: 1.7rem;
+      background:
+        linear-gradient(145deg, rgba(255, 250, 242, 0.94), rgba(255, 255, 255, 0.78)),
+        rgba(255, 255, 255, 0.8);
+    }
+
+    .matrix {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .contact-stack,
+    .faq-list,
+    .footer-links,
+    .contact-links {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .contact-stack {
+      margin-top: 1.2rem;
+    }
+
+    .contact-card {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(29, 39, 49, 0.08);
+    }
+
+    .contact-card:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .icon-badge {
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(221, 106, 44, 0.16), rgba(30, 101, 95, 0.16));
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .contact-form label {
+      display: grid;
+      gap: 0.45rem;
+      font-weight: 700;
+    }
+
+    .contact-form input,
+    .contact-form select,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.95rem 1rem;
+      border: 1px solid rgba(29, 39, 49, 0.1);
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.84);
+      color: var(--text);
+    }
+
+    .contact-form textarea {
+      resize: vertical;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+
+    .faq-item {
+      padding: 1rem 1.15rem;
+      border-radius: 22px;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: var(--shadow);
+    }
+
+    .faq-item summary {
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .cta-banner {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) auto;
+      gap: 1rem;
+      align-items: center;
+      overflow: hidden;
+      padding: 1.8rem;
+      border-radius: var(--radius-xl);
+      background: linear-gradient(135deg, #1a2832 0%, #21444d 60%, #dd6a2c 160%);
+      box-shadow: var(--shadow);
+    }
+
+    .site-footer {
+      padding-bottom: 2rem;
+    }
+
+    .footer-inner {
+      padding-top: 2rem;
+      border-top: 1px solid rgba(29, 39, 49, 0.08);
+    }
+
+    .footer-grid {
+      grid-template-columns: 1.2fr 0.8fr 1fr;
+    }
+
+    .footer-bottom {
+      margin-top: 1.5rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .split-section,
+      .contact-grid,
+      .cta-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .metrics,
+      .grid-3,
+      .info-grid,
+      .team-grid,
+      .matrix,
+      .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .site-nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 0.3rem;
+      }
+
+      .site-nav.open {
+        display: flex;
+      }
+
+      .site-nav a {
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .hero h1 {
+        font-size: clamp(2.4rem, 10vw, 3.4rem);
+      }
+
+      .metrics,
+      .grid-3,
+      .info-grid,
+      .team-grid,
+      .matrix,
+      .footer-grid,
+      .highlight-band,
+      .contact-form {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-form .full {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteudo</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+      <a class="brand" href="#inicio">
+        <span class="brand-mark">R4</span>
+        <span class="brand-copy">
+          <strong>Rapirta4</strong>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegacao principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="sobre.html">Sobre</a>
+        <a href="negocios.html">Negocios</a>
+        <a href="importancia.html">Importancia</a>
+        <a href="contato.html">Contato</a>
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#negocios">Negocios</a>
+        <a href="#importancia">Importancia</a>
+        <a href="#contato">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell" id="conteudo">
+    <section class="hero hero-home">
+    <section class="hero section" id="inicio">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Empresa em construcao com ambicao real</p>
+        <h1>Uma marca feita para transformar ideias em negocios e renda.</h1>
+          ensinar empreendedorismo de forma pratica, abrir novas oportunidades e
+          construir mais de uma fonte de receita com inteligencia.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="negocios.html">Conhecer as frentes de negocio</a>
+          <a class="button button-secondary" href="contato.html">Falar com a Rapirta4</a>
+          <a class="button button-primary" href="#negocios">Conhecer as frentes de negocio</a>
+          <a class="button button-secondary" href="#contato">Falar com a Rapirta4</a>
+        </div>
+
+        <div class="metrics">
+          <article class="metric-card">
+            <strong>4</strong>
+            <li>Mentorias, comunidade e parcerias como caminhos de expansao.</li>
+          </ul>
+        </article>
+
+        <div class="highlight-band">
+          <article class="highlight-chip">
+            <span>Primeiro foco</span>
+      </div>
+    </section>
+
+    <section class="section">
+    <section class="section" id="sobre">
+      <div class="section-header reveal">
+        <div>
+          <p class="eyebrow">O que a Rapirta4 entrega</p>
+          <h2>Uma empresa que une conteudo, estrategia e monetizacao.</h2>
+          <p class="eyebrow">Sobre a empresa</p>
+          <h2>Mais do que um nome, uma direcao.</h2>
+        </div>
+        <p>
+          A proposta da Rapirta4 e crescer com autoridade. Em vez de depender de uma
+          unica ideia, a empresa pode atuar em varias frentes que se fortalecem entre si.
+          A Rapirta4 foi pensada para falar com pessoas que querem aprender, testar
+          caminhos e criar renda com mais clareza. O foco e crescer com consistencia,
+          presenca e identidade forte.
+        </p>
+      </div>
+
+      <div class="grid-3">
+      <div class="info-grid">
+        <article class="card reveal">
+          <span class="tag">Conteudo</span>
+          <h3>Midia sobre empreendedorismo</h3>
+          <p>
+            Videos, posts, dicas e reflexoes para inspirar quem quer sair da teoria e
+            comecar a construir renda.
+          </p>
+          <span class="tag">Missao</span>
+          <h3>Ensinar e abrir caminhos</h3>
+          <p class="muted">Ajudar iniciantes a transformar conhecimento em atitude e atitude em renda.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Produto</span>
+          <h3>Materiais digitais escalaveis</h3>
+          <p>
+            E-books, guias, checklists e materiais praticos que ajudam o publico a dar
+            passos reais com baixo investimento.
+          </p>
+          <span class="tag">Visao</span>
+          <h3>Ser referencia para uma nova geracao</h3>
+          <p class="muted">Crescer como marca forte no digital e apoiar quem busca independencia e evolucao.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Servico</span>
+          <h3>Mentoria e orientacao inicial</h3>
+          <span class="tag">Valores</span>
+          <h3>Clareza, movimento e colaboracao</h3>
+          <p class="muted">Linguagem simples, atitude empreendedora e trabalho em equipe como pilares.</p>
+        </article>
+      </div>
+
+      <div class="split-section" style="margin-top: 1rem;">
+        <article class="note-panel reveal">
+          <p class="card-kicker">Manifesto</p>
+          <h2>Empreender e criar opcoes para o futuro.</h2>
+          <p>
+            Uma frente pensada para atender iniciantes, pequenos projetos e pessoas que
+            precisam de clareza para comecar.
+            A Rapirta4 quer ser lembrada como uma marca que incentiva pessoas a sairem da
+            paralisia, entenderem suas possibilidades e criarem movimentos reais para
+            crescer financeiramente.
+          </p>
+          <div class="pill-row">
+            <span class="pill">educacao pratica</span>
+            <span class="pill">marca forte</span>
+            <span class="pill">crescimento</span>
+            <span class="pill">oportunidade</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section split-section">
+      <article class="note-panel reveal">
+        <p class="card-kicker">Modelo de crescimento</p>
+        <h2>Baixo capital nao impede um plano grande.</h2>
+        <p>
+          O melhor inicio e digital, leve e constante. Com uma presenca bem feita, a
+          Rapirta4 pode validar ideias, entender o publico e criar receita sem depender
+          de grandes custos fixos.
+        </p>
+        <div class="pill-row">
+          <span class="pill">conteudo organico</span>
+          <span class="pill">marca memoravel</span>
+          <span class="pill">produto digital</span>
+          <span class="pill">parcerias</span>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <p class="card-kicker">Caminho sugerido</p>
+        <h2 class="section-title-small">Como sair da ideia para o negocio</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <span class="timeline-step">1</span>
+            <div>
+              <h3>Construir presenca</h3>
+              <p>Criar um site solido, perfis sociais consistentes e uma identidade forte.</p>
+        <article class="card reveal">
+          <p class="card-kicker">Estrutura de lideranca</p>
+          <h2 class="section-title-small">Quatro CEOs, uma direcao.</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-step">M</span>
+              <div>
+                <h3>Murilo Alencar</h3>
+                <p class="muted">Direcao geral, visao estrategica e relacionamento institucional.</p>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-step">2</span>
+            <div>
+              <h3>Validar interesse</h3>
+              <p>Observar o que mais atrai atencao do publico e quais temas geram conversa.</p>
+            <div class="timeline-item">
+              <span class="timeline-step">P</span>
+              <div>
+                <h3>Pietro</h3>
+                <p class="muted">Criacao, ideias e narrativa da marca para o digital.</p>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-step">3</span>
+            <div>
+              <h3>Lancar uma primeira oferta</h3>
+              <p>Comecar com um produto simples, acessivel e facil de entregar.</p>
+            <div class="timeline-item">
+              <span class="timeline-step">C</span>
+              <div>
+                <h3>Caue</h3>
+                <p class="muted">Comunicacao, conexao com publico e energia comercial.</p>
+              </div>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <span class="timeline-step">4</span>
+            <div>
+              <h3>Escalar com novas fontes</h3>
+              <p>Somar consultoria, afiliacao, comunidade e parcerias quando houver base.</p>
+            <div class="timeline-item">
+              <span class="timeline-step">L</span>
+              <div>
+                <h3>Luiz</h3>
+                <p class="muted">Organizacao, execucao e apoio ao crescimento da operacao.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="section">
+      <div class="section-header reveal">
+        <div>
+          <p class="eyebrow">Lideranca</p>
+          <h2>Quatro nomes, uma direcao.</h2>
+        </div>
+        <p>
+          A Rapirta4 e guiada por Murilo, Pietro, Caue e Luiz. A forca da empresa esta
+          na uniao entre visao, criacao, organizacao e vontade de crescer.
+        </p>
+        </article>
+      </div>
+
+      <div class="team-grid">
+      <div class="team-grid" style="margin-top: 1rem;">
+        <article class="person-card reveal">
+          <span class="role">CEO</span>
+          <h3>Murilo Alencar</h3>
+          <p>Estrategia da marca, visao de crescimento e relacionamento institucional.</p>
+          <p class="muted">Visao de crescimento, posicionamento da empresa e apresentacao institucional.</p>
+        </article>
+        <article class="person-card reveal">
+          <span class="role">CEO</span>
+          <h3>Pietro</h3>
+          <p>Desenvolvimento de ideias, criacao de conteudo e linguagem da empresa.</p>
+          <p class="muted">Criatividade, direcao de conteudo e forca na comunicacao da marca.</p>
+        </article>
+        <article class="person-card reveal">
+          <span class="role">CEO</span>
+          <h3>Caue</h3>
+          <p>Comunicacao, energia comercial e conexao com o publico da marca.</p>
+          <p class="muted">Conexao com o publico, energia comercial e ritmo de crescimento.</p>
+        </article>
+        <article class="person-card reveal">
+          <span class="role">CEO</span>
+          <h3>Luiz</h3>
+          <p>Organizacao, execucao e suporte ao crescimento das operacoes da empresa.</p>
+          <p class="muted">Organizacao, suporte operacional e acompanhamento das metas da empresa.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-banner reveal">
+    <section class="section" id="negocios">
+      <div class="section-header reveal">
+        <div>
+          <p class="card-kicker">Proximo passo</p>
+          <h2>Agora a Rapirta4 ja tem uma base profissional para se apresentar.</h2>
+          <p class="eyebrow">Negocios</p>
+          <h2>Varios caminhos para gerar valor e receita.</h2>
+        </div>
+        <p>
+          A estrategia ideal e unir conteudo, produtos e servicos que se fortalecem entre si.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="tag">Inicio imediato</span>
+          <h3>Conteudo e midia digital</h3>
+          <p class="muted">Videos, posts, dicas e reflexoes para atrair audiencia e construir autoridade.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Escalavel</span>
+          <h3>Produtos digitais</h3>
+          <p class="muted">E-books, guias e materiais prontos para quem quer comecar melhor.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Valor alto</span>
+          <h3>Mentoria inicial</h3>
+          <p class="muted">Conversas estruturadas para ajudar iniciantes a organizarem seus primeiros passos.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Parcerias</span>
+          <h3>Afiliacao e recomendacoes</h3>
+          <p class="muted">Indicacao de ferramentas, cursos e oportunidades com comissao por venda.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Comunidade</span>
+          <h3>Grupo fechado de apoio</h3>
+          <p class="muted">Comunidade paga com desafios, materiais, encontros e acompanhamento.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Expansao</span>
+          <h3>Consultoria para pequenos negocios</h3>
+          <p class="muted">Apoio a pequenos projetos que precisam melhorar presenca, imagem e acao digital.</p>
+        </article>
+      </div>
+
+      <div class="split-section" style="margin-top: 1rem;">
+        <article class="note-panel reveal">
+          <p class="card-kicker">Plano sugerido</p>
+          <h2>O melhor inicio e simples, claro e repetivel.</h2>
+          <p>
+            Use este site para divulgar a marca, fortalecer a confianca e mostrar que a
+            empresa ja nasceu com visao de futuro.
+            A Rapirta4 pode comecar com conteudo, um produto digital e uma oferta de
+            mentoria enxuta, validando o que mais funciona.
+          </p>
+          <div class="pill-row">
+            <span class="pill">atrair</span>
+            <span class="pill">converter</span>
+            <span class="pill">aprender</span>
+            <span class="pill">expandir</span>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <p class="card-kicker">Roteiro de acao</p>
+          <h2 class="section-title-small">Como sair da ideia para o negocio</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <span class="timeline-step">1</span>
+              <div>
+                <h3>Construir presenca</h3>
+                <p class="muted">Site forte, redes sociais consistentes e linguagem bem definida.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-step">2</span>
+              <div>
+                <h3>Validar interesse</h3>
+                <p class="muted">Entender quais temas mais chamam atencao e geram conversa.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-step">3</span>
+              <div>
+                <h3>Lancar uma oferta</h3>
+                <p class="muted">Comecar com algo simples, acessivel e facil de entregar.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-step">4</span>
+              <div>
+                <h3>Escalar com novas fontes</h3>
+                <p class="muted">Somar consultoria, afiliacao, comunidade e parcerias depois da validacao.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="importancia">
+      <div class="section-header reveal">
+        <div>
+          <p class="eyebrow">Importancia</p>
+          <h2>Por que falar de empreendedorismo e renda faz sentido.</h2>
+        </div>
+        <p>O publico que procura renda extra quer clareza, coragem e caminhos reais.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="tag">Autonomia</span>
+          <h3>Mais controle sobre a propria vida</h3>
+          <p class="muted">Empreender ajuda pessoas a criarem alternativas e reduzirem dependencia de uma unica renda.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Educacao</span>
+          <h3>Conhecimento pratico muda trajetorias</h3>
+          <p class="muted">Quando o conteudo e util e direto, ele vira ferramenta de acao e nao so motivacao.</p>
+        </article>
+        <article class="card reveal">
+          <span class="tag">Oportunidade</span>
+          <h3>O digital abre portas com pouco capital</h3>
+          <p class="muted">Hoje e possivel comecar pequeno, testar rapido e crescer com mais consistencia.</p>
+        </article>
+      </div>
+
+      <article class="quote-block reveal" style="margin-top: 1rem;">
+        <p class="card-kicker">Mensagem da marca</p>
+        <h2>A Rapirta4 acredita que aprender a empreender e aprender a criar liberdade.</h2>
+        <p class="muted">
+          O objetivo nao e vender ilusao. E mostrar que, com organizacao, estrategia e
+          constancia, pessoas comuns podem construir novas possibilidades.
+        </p>
+      </article>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="section-header reveal">
+        <div>
+          <p class="eyebrow">Contato</p>
+          <h2>Fale com a Rapirta4.</h2>
+        </div>
+        <p>Contato profissional, parcerias, projetos, networking e oportunidades para a empresa.</p>
+      </div>
+
+      <div class="contact-grid">
+        <article class="contact-panel reveal">
+          <p class="card-kicker">Canais principais</p>
+          <h2 class="section-title-small">Contato direto com a empresa.</h2>
+
+          <div class="contact-stack">
+            <div class="contact-card">
+              <span class="icon-badge">Email</span>
+              <div>
+                <h3>Email institucional</h3>
+                <a href="mailto:muriloalencar9843@gmail.com">muriloalencar9843@gmail.com</a>
+                <p>Canal indicado para propostas, projetos e parceria comercial.</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <span class="icon-badge">Fone</span>
+              <div>
+                <h3>Contato telefonico</h3>
+                <a href="tel:+5566984286568">(66) 98428-6568</a>
+                <p>Disponivel para alinhamentos, convites e conversas sobre novos projetos.</p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <span class="icon-badge">Zap</span>
+              <div>
+                <h3>WhatsApp</h3>
+                <a href="https://wa.me/5566984286568" target="_blank" rel="noreferrer">Abrir conversa no WhatsApp</a>
+                <p>Melhor opcao para um primeiro contato rapido e objetivo.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <form class="contact-form reveal" id="contact-form">
+          <p class="card-kicker full">Enviar mensagem</p>
+          <h2 class="section-title-small full">Monte um email pronto para a equipe</h2>
+
+          <label>
+            Seu nome
+            <input type="text" name="nome" placeholder="Digite seu nome" required>
+          </label>
+          <label>
+            Seu email
+            <input type="email" name="email" placeholder="Digite seu email" required>
+          </label>
+          <label class="full">
+            Assunto
+            <select name="assunto">
+              <option value="Parceria">Parceria</option>
+              <option value="Projeto">Projeto</option>
+              <option value="Mentoria">Mentoria</option>
+              <option value="Duvida">Duvida</option>
+              <option value="Outro">Outro</option>
+            </select>
+          </label>
+          <label class="full">
+            Mensagem
+            <textarea name="mensagem" rows="7" placeholder="Escreva a sua mensagem para a Rapirta4" required></textarea>
+          </label>
+          <div class="form-actions full">
+            <button class="button button-primary" type="submit">Abrir email com a mensagem</button>
+            <a class="button button-secondary" href="https://wa.me/5566984286568" target="_blank" rel="noreferrer">Falar pelo WhatsApp</a>
+          </div>
+          <p class="full muted" id="form-note">Ao enviar, seu aplicativo de email sera aberto com a mensagem pronta para revisar.</p>
+        </form>
+      </div>
+
+      <div class="faq-list" style="margin-top: 1rem;">
+        <details class="faq-item reveal">
+          <summary>A Rapirta4 aceita parcerias?</summary>
+          <p>Sim. A empresa esta aberta a parcerias que tenham alinhamento com empreendedorismo, educacao e crescimento digital.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Voces podem criar mentorias ou projetos personalizados?</summary>
+          <p>Sim. A proposta pode ser ajustada de acordo com o publico, o objetivo e o momento do projeto.</p>
+        </details>
+        <details class="faq-item reveal">
+          <summary>Qual o melhor canal para primeiro contato?</summary>
+          <p>Para rapidez, WhatsApp. Para propostas e apresentacoes mais completas, email.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta-banner reveal">
+        <div>
+          <p class="card-kicker">Rapirta4</p>
+          <h2>Uma empresa jovem, ambiciosa e preparada para crescer.</h2>
+          <p>Agora o site esta reunido em uma unica pagina, com cara de empresa e contato pronto para usar.</p>
+        </div>
+        <a class="button button-light" href="contato.html">Entrar em contato</a>
+        <a class="button button-light" href="#contato">Entrar em contato</a>
+      </div>
+    </section>
+  </main>
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div class="footer-column">
+          <a class="brand brand-footer" href="index.html">
+          <a class="brand" href="#inicio">
+            <span class="brand-mark">R4</span>
+            <span class="brand-copy">
+              <strong>Rapirta4</strong>
+              <small>empresa de empreendedorismo e renda</small>
+            </span>
+          </a>
+          <p>
+            Uma marca criada para orientar, inspirar e abrir caminhos para quem quer
+            crescer com atitude e inteligencia.
+          </p>
+          <p>Marca criada para orientar, inspirar e abrir caminhos para quem quer crescer com atitude e inteligencia.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Navegacao</h3>
+          <div class="footer-links">
+            <a href="sobre.html">Sobre</a>
+            <a href="negocios.html">Negocios</a>
+            <a href="importancia.html">Importancia</a>
+            <a href="contato.html">Contato</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#negocios">Negocios</a>
+            <a href="#importancia">Importancia</a>
+            <a href="#contato">Contato</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Contato</h3>
+          <div class="footer-links">
+          <div class="contact-links">
+            <a href="mailto:muriloalencar9843@gmail.com">muriloalencar9843@gmail.com</a>
+            <a href="tel:+5566984286568">(66) 98428-6568</a>
+            <a href="https://wa.me/5566984286568" target="_blank" rel="noreferrer">WhatsApp</a>
+          </div>
+        </div>
+        <div class="footer-column">
+          <h3>Posicionamento</h3>
+          <p>
+            Empreendedorismo pratico, educacao de valor e multiplas fontes de renda como
+            estrategia de crescimento.
+          </p>
+        </div>
+      </div>
+      <p class="footer-bottom">Copyright <span data-year></span> Rapirta4. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const siteNav = document.querySelector(".site-nav");
+
+    if (navToggle && siteNav) {
+      navToggle.addEventListener("click", () => {
+        const expanded = navToggle.getAttribute("aria-expanded") === "true";
+        navToggle.setAttribute("aria-expanded", String(!expanded));
+        siteNav.classList.toggle("open");
+      });
+
+      siteNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          siteNav.classList.remove("open");
+          navToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    const revealItems = document.querySelectorAll(".reveal");
+
+    if ("IntersectionObserver" in window && revealItems.length > 0) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      revealItems.forEach((item) => revealObserver.observe(item));
+    } else {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+    }
+
+    document.querySelectorAll("[data-year]").forEach((node) => {
+      node.textContent = String(new Date().getFullYear());
+    });
+
+    const contactForm = document.getElementById("contact-form");
+
+    if (contactForm) {
+      contactForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(contactForm);
+        const nome = formData.get("nome") || "";
+        const email = formData.get("email") || "";
+        const assunto = formData.get("assunto") || "Contato";
+        const mensagem = formData.get("mensagem") || "";
+        const note = document.getElementById("form-note");
+        const subject = encodeURIComponent(`Contato pelo site Rapirta4 - ${assunto}`);
+        const body = encodeURIComponent(
+          `Nome: ${nome}\nEmail: ${email}\nAssunto: ${assunto}\n\nMensagem:\n${mensagem}\n`
+        );
+
+        if (note) {
+          note.textContent = "Abrindo seu aplicativo de email com a mensagem pronta.";
+        }
+
+        window.location.href = `mailto:muriloalencar9843@gmail.com?subject=${subject}&body=${body}`;
+      });
+    }
+  </script>
+</body>
+</html>
